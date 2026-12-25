@@ -41,15 +41,15 @@ const STATUS_CONFIG: Record<
     label: "Queued",
   },
   ASSIGNED: {
-    dot: "bg-purple-400",
-    bg: "bg-purple-500/10",
-    border: "border-purple-500/20",
+    dot: "bg-info",
+    bg: "bg-info-bg",
+    border: "border-info/20",
     label: "Assigned",
   },
   RUNNING: {
-    dot: "bg-amber-400",
-    bg: "bg-amber-500/10",
-    border: "border-amber-500/20",
+    dot: "bg-warning",
+    bg: "bg-warning-bg",
+    border: "border-warning/20",
     label: "Running",
   },
   COMPLETED: {
