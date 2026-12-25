@@ -117,16 +117,16 @@ export default function ProviderDashboard(): React.JSX.Element {
           <span className="rounded-md border border-hairline bg-surface-cool px-3 py-2 font-mono text-xs text-graphite">
             ID: {provider.id.slice(0, 10).toUpperCase()}
           </span>
-          <Button
-            type="button"
-            variant={isOnline ? "secondary" : "danger"}
-            size="lg"
-            aria-pressed={isOnline}
-            onClick={() => setIsOnline((value) => !value)}
-            className="gap-2"
+          <span
+            className={`inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium ${
+              isOnline
+                ? "border-success/20 bg-success-bg text-success"
+                : "border-hairline bg-surface-cool text-graphite"
+            }`}
           >
-            <Power className="h-4 w-4" /> {isOnline ? "Accepting jobs" : "Node offline"}
-          </Button>
+            <Power aria-hidden="true" className="h-4 w-4" />
+            {isOnline ? "Accepting jobs" : "Node offline"}
+          </span>
         </div>
       }
     >
