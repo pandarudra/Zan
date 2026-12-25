@@ -11,6 +11,7 @@ import bs58 from "bs58";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PageContainer } from "@/components/shared/page-container";
 import { Button } from "@/components/ui/button";
+import { API_BASE_URL } from "@/lib/api";
 
 interface ChallengeResponse { message?: string; error?: string }
 
@@ -54,7 +55,7 @@ function WalletVerificationContent() {
       headers.Authorization = `Bearer ${accessToken}`;
 
       // 1. Get challenge
-      const chalRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/wallet/challenge`, { headers });
+      const chalRes = await fetch(`${API_BASE_URL}/api/auth/wallet/challenge`, { headers });
       if (!chalRes.ok) {
         const d = (await chalRes.json().catch(() => ({}))) as ChallengeResponse;
         throw new Error(d.error || "Failed to get challenge");
@@ -68,7 +69,7 @@ function WalletVerificationContent() {
       const signatureBase58 = bs58.encode(signature);
 
       // 3. Verify
-      const verRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/wallet`, {
+      const verRes = await fetch(`${API_BASE_URL}/api/auth/wallet`, {
         method: "PATCH",
         headers,
         body: JSON.stringify({
@@ -133,11 +134,11 @@ function WalletVerificationContent() {
                 role="status"
                 className="rounded-lg border border-success/20 bg-success-bg p-6 text-center"
               >
-                <div className="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="w-6 h-6 text-green-400" />
+                <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 className="w-6 h-6 text-success" />
                 </div>
-                <h3 className="text-xl font-bold text-green-400 mb-2">Wallet Verified</h3>
-                <p className="text-green-400/70 text-sm">
+                <h3 className="text-xl font-bold text-success mb-2">Wallet Verified</h3>
+                <p className="text-success/70 text-sm">
                   Your wallet has been securely linked. You can safely close this page or wait to be redirected...
                 </p>
               </motion.div>
@@ -147,7 +148,7 @@ function WalletVerificationContent() {
                   <p className="text-sm text-graphite text-center mb-2">
                     Step 1: Connect your Solana wallet
                   </p>
-                  <WalletMultiButton style={{ backgroundColor: "#00ffd1", color: "#09090e", borderRadius: "9999px", fontWeight: "bold" }} />
+                  <WalletMultiButton style={{ backgroundColor: "#ffffff", color: "#0a0a0a", borderRadius: "9999px", fontWeight: "bold" }} />
                 </div>
 
                 {connected && (
