@@ -25,7 +25,7 @@ import {
   Clock,
   Sparkles,
 } from "lucide-react";
-import { api } from "@/lib/api";
+import { API_BASE_URL, api } from "@/lib/api";
 import { useWalletConnection } from "@/hooks/use-wallet-connection";
 import { useEscrow } from "@/hooks/use-escrow";
 
@@ -164,6 +164,15 @@ const DURATION_OPTIONS = [
 ] as const;
 type DurationValue = (typeof DURATION_OPTIONS)[number]["value"];
 
+// The duration the client picks is the job's wall-clock limit.
+const DURATION_SECONDS: Record<DurationValue, number> = {
+  short: 60 * 60,
+  medium: 4 * 60 * 60,
+  long: 12 * 60 * 60,
+  extended: 48 * 60 * 60,
+  batch: 96 * 60 * 60,
+};
+
 const TIER_INFO: Record<0 | 1 | 2, { label: string; hint: string }> = {
   0: { label: "Any", hint: "No preference" },
   1: { label: "Trusted", hint: "Staked providers" },
@@ -293,7 +302,7 @@ function FileUploader({
       if (!token)
         throw new Error("Your session has expired. Please sign in again.");
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/upload`, {
+      const res = await fetch(`${API_BASE_URL}/api/upload`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
@@ -470,26 +479,21 @@ export default function SubmitJobPage(): React.ReactElement {
     // Resolve dockerImage and timeLimitSecs based on job type for the MVP
     let mappedType: string = jobType;
     let dockerImage = "gnet/custom:latest";
-    let timeLimitSecs = 3600;
+    const timeLimitSecs = DURATION_SECONDS[duration];
 
     if (jobType === "render") {
       mappedType = "blender_render";
       dockerImage = "linuxserver/blender:latest";
-      timeLimitSecs = 7200;
     } else if (jobType === "image-gen") {
       mappedType = "stable_diffusion";
       dockerImage = "universonic/stable-diffusion-webui:minimal";
-      timeLimitSecs = 300;
     } else if (jobType === "video-gen") {
       mappedType = "ffmpeg_transcode";
       dockerImage = "jrottenberg/ffmpeg:6.0-ubuntu1804";
-      timeLimitSecs = 1800;
     } else if (jobType === "python_script") {
       dockerImage = "python:3.11-slim";
-      timeLimitSecs = 300;
     } else if (jobType === "python_gpu") {
       dockerImage = "python:3.11-slim";
-      timeLimitSecs = 3600;
     }
 
     try {
