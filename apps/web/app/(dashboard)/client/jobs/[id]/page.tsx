@@ -195,11 +195,12 @@ export default function JobDetailPage(): React.ReactElement {
     fetchJob();
   }, [fetchJob]);
 
+  const jobStatus = job?.status;
   useEffect(() => {
-    if (!job || TERMINAL.has(job.status)) return;
+    if (!jobStatus || TERMINAL.has(jobStatus)) return;
     const timer = setInterval(fetchJob, 5_000);
     return () => clearInterval(timer);
-  }, [job, fetchJob]);
+  }, [jobStatus, fetchJob]);
 
   const handleDownloadOutput = useCallback(async () => {
     if (!job?.outputUri) return;
@@ -259,7 +260,7 @@ export default function JobDetailPage(): React.ReactElement {
   if (fetchError || !job) {
     return (
       <PageContainer className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
-        <XCircle className="w-12 h-12 text-red-400" />
+        <XCircle className="w-12 h-12 text-error" />
         <p className="text-graphite">{fetchError || "Job not found."}</p>
         <Link
           href="/client"
@@ -469,20 +470,20 @@ export default function JobDetailPage(): React.ReactElement {
             </div>
             {job.status === "COMPLETED" && job.finalCost !== null && (
               <div>
-                <p className="text-xs text-green-400/60 mb-1">Actual cost</p>
-                <p className="text-xl font-bold text-green-400 font-mono">
+                <p className="text-xs text-success/60 mb-1">Actual cost</p>
+                <p className="text-xl font-bold text-success font-mono">
                   ◎ {Number(job.finalCost).toFixed(3)} SOL
                 </p>
                 <p className="text-xs text-stone mt-1">
                   ◎ {(Number(job.budget) - Number(job.finalCost)).toFixed(3)}{" "}
-                  SOL saved (5% platform fee)
+                  SOL under budget
                 </p>
               </div>
             )}
             {job.status === "FAILED" && (
               <div>
-                <p className="text-xs text-green-400/60 mb-1">Refunded</p>
-                <p className="text-xl font-bold text-green-400 font-mono">
+                <p className="text-xs text-success/60 mb-1">Refunded</p>
+                <p className="text-xl font-bold text-success font-mono">
                   ◎ {Number(job.budget).toFixed(3)} SOL
                 </p>
                 <p className="text-xs text-stone mt-1">
@@ -509,7 +510,7 @@ export default function JobDetailPage(): React.ReactElement {
                         <div
                           className={`w-2.5 h-2.5 rounded-full mt-1 shrink-0 ${
                             isLast
-                              ? "bg-primary text-on-primary shadow-[0_0_8px_#00ffd1]"
+                              ? "bg-primary"
                               : "bg-surface-cool"
                           }`}
                         />
