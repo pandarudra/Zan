@@ -3,10 +3,27 @@ import { siteConfig } from "@/config/site";
 import { Logo } from "./logo";
 import type { ReactElement } from "react";
 
-const FOOTER_LINKS = {
-  Platform: ["Compute Dashboard", "List GPU Node", "Pricing", "Documentation"],
-  Company: ["About Us", "Careers", "Blog", "Contact"],
-  Legal: ["Privacy Policy", "Terms of Service", "Cookie Policy", "SLA"],
+type FooterLink = { label: string; href?: string };
+
+const FOOTER_LINKS: Record<string, FooterLink[]> = {
+  Platform: [
+    { label: "Compute Dashboard", href: "/client" },
+    { label: "Deploy Workload", href: "/client/submit" },
+    { label: "Provider Node", href: "/provider" },
+    { label: "Stake", href: "/stake" },
+  ],
+  Resources: [
+    {
+      label: "User Guide",
+      href: "https://github.com/pandarudra/Zan/blob/main/docs/USER_GUIDE.md",
+    },
+    {
+      label: "Client Platform",
+      href: "https://github.com/pandarudra/Zan/blob/main/docs/CLIENT_PLATFORM.md",
+    },
+    { label: "Product Site", href: "https://zan-web.vercel.app/" },
+  ],
+  Legal: [{ label: "Privacy Policy" }, { label: "Terms of Service" }],
 };
 
 export function Footer(): ReactElement {
@@ -28,15 +45,25 @@ export function Footer(): ReactElement {
                 {category}
               </h4>
               <div className="flex flex-col gap-3">
-                {links.map((link) => (
-                  <Link
-                    key={link}
-                    href="#"
-                    className="text-ink hover:text-stone text-sm transition-colors"
-                  >
-                    {link}
-                  </Link>
-                ))}
+                {links.map((link) =>
+                  link.href ? (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      className="text-ink hover:text-stone text-sm transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <span
+                      key={link.label}
+                      className="text-stone text-sm"
+                      title="Not published yet"
+                    >
+                      {link.label}
+                    </span>
+                  ),
+                )}
               </div>
             </div>
           ))}
@@ -48,19 +75,16 @@ export function Footer(): ReactElement {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link
-              href={siteConfig.links.twitter}
+              href={siteConfig.links.product}
               className="hover:text-ink transition-colors"
             >
-              Twitter
+              Product
             </Link>
             <Link
               href={siteConfig.links.github}
               className="hover:text-ink transition-colors"
             >
               GitHub
-            </Link>
-            <Link href="#" className="hover:text-ink transition-colors">
-              Discord
             </Link>
           </div>
         </div>
